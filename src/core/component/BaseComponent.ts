@@ -1,23 +1,16 @@
-import { mount, patch } from "./render.js";
-import { VNode } from "./createElement.js";
+import { VNode } from "../createElement.js";
+import { mount, patch } from "../render.js";
+import { deepEqual } from "../utils.js";
 
-// Generic Component class
-export class Component<P = {}, S = {}> {
+// Base component class with shared functionality
+export abstract class BaseComponent<P = {}> {
   props: P;
-  state: S;
   protected element: HTMLElement | null = null; // Track our DOM element
   private mounted: boolean = false;
   private previousVNode: VNode | null = null; // Track previous VNode for diffing
 
   constructor(props: P = {} as P) {
     this.props = props;
-    this.state = {} as S;
-  }
-
-  // Merge next state into current state and trigger re-render
-  setState(next: Partial<S>) {
-    this.state = { ...this.state, ...next };
-    this.update(); // Update only this component
   }
 
   // Update this component's DOM using fine-grained patching
@@ -49,6 +42,14 @@ export class Component<P = {}, S = {}> {
 
     // Store the new VNode for next update
     this.previousVNode = newVNode;
+  }
+
+  // Update props and trigger re-render if props changed (deep equality check)
+  updateProps(newProps: P) {
+    if (!deepEqual(this.props, newProps)) {
+      this.props = newProps;
+      this.update();
+    }
   }
 
   // Lifecycle hooks (optional, can be overridden)

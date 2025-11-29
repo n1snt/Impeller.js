@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
-import { Component, createElement, render } from '../../index';
+import { Component, createElement, render } from '../../../index';
 
 describe('Component', () => {
   let container: HTMLElement;

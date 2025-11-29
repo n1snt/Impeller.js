@@ -1,4 +1,4 @@
-import type { Component } from "./component.js";
+import type { BaseComponent } from "./component/index.js";
 
 // Type for a VDOM node
 export type VNode<P = any> =
@@ -8,14 +8,14 @@ export type VNode<P = any> =
   | null
   | undefined
   | {
-      type: string | (new (props: P) => Component<P>);
+      type: string | (new (props: P) => BaseComponent<P>);
       props: P;
       children: VNode[];
     };
 
 // createElement function
 export function createElement<P = any>(
-  type: string | (new (props: P) => Component<P>),
+  type: string | (new (props: P) => BaseComponent<P>),
   props?: P,
   ...children: (VNode<P> | boolean | null | undefined)[]
 ): VNode<P> {

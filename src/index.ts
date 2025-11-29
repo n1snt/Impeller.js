@@ -1,6 +1,6 @@
-import { Component } from "./core/component.js";
+import { BaseComponent, Component } from "./core/component/index.js";
 import { mount } from "./core/render.js";
-export { Component } from "./core/component.js";
+export { BaseComponent, Component, StatelessComponent } from "./core/component/index.js";
 export { createElement, VNode } from "./core/createElement.js";
 export { Link, LinkProps } from "./router/Link.jsx";
 export { QueryParams, RouteParams, Router, RouterConfig } from "./router/router.js";
@@ -11,7 +11,7 @@ export { State, Store } from "./store/store.js";
  * @param component - Instance of a Small component
  * @param container - HTML element to mount into
  */
-export function render(component: Component, container: HTMLElement) {
+export function render(component: BaseComponent, container: HTMLElement) {
   // Clear container
   container.innerHTML = "";
   // Mount the component's render output directly
@@ -21,5 +21,7 @@ export function render(component: Component, container: HTMLElement) {
   // Mark the root element as the component's element
   if (container.firstChild instanceof HTMLElement) {
     component._markMounted(container.firstChild, vnode);
+    // Store component instance on the root element for prop updates
+    (container.firstChild as any).__componentInstance = component;
   }
 }

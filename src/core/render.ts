@@ -65,8 +65,20 @@ export function patch(element: Node, oldVNode: VNode, newVNode: VNode): void {
   // Same type - update in place
   // Handle component types
   if (typeof oldObj.type === "function") {
-    // For components, we rely on their own update mechanism
-    // This shouldn't be called directly, but handle gracefully
+    // Get the component instance from the DOM element
+    // We store it during mount (see mount function)
+    const componentInstance = (element as any).__componentInstance;
+
+    if (componentInstance) {
+      // Component instance exists - update its props
+      // Merge children into props (React pattern)
+      const propsWithChildren = {
+        ...newObj.props,
+        children: newObj.children,
+      };
+      componentInstance.updateProps(propsWithChildren);
+    }
+    // If no instance exists, the component will be remounted by parent
     return;
   }
 
@@ -204,6 +216,8 @@ export function mount(vnode: VNode, container: HTMLElement): void {
     const rootElement = tempContainer.firstChild as HTMLElement;
     if (rootElement) {
       instance._markMounted(rootElement, componentVNode);
+      // Store component instance on the DOM element for prop updates
+      (rootElement as any).__componentInstance = instance;
       container.appendChild(rootElement);
     }
     return;

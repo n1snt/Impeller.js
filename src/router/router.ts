@@ -1,10 +1,10 @@
-import { Component } from "../core/component.js";
+import { BaseComponent } from "../core/component/index.js";
 import { render } from "../index.js";
 
 export interface RouterConfig {
-  routes: { [path: string]: new (props: any) => Component };
+  routes: { [path: string]: new (props: any) => BaseComponent };
   container: HTMLElement;
-  notFound?: new (props: any) => Component;
+  notFound?: new (props: any) => BaseComponent;
   onNotFound?: (path: string) => void;
 }
 
@@ -17,14 +17,14 @@ export interface QueryParams {
 }
 
 interface MatchedRoute {
-  component: new (props: any) => Component;
+  component: new (props: any) => BaseComponent;
   params: RouteParams;
   query: QueryParams;
 }
 
 export class Router {
   private config: RouterConfig;
-  private currentComponent: Component | null = null;
+  private currentComponent: BaseComponent | null = null;
   private routePatterns: Array<{ pattern: string; regex: RegExp; paramNames: string[] }> = [];
 
   constructor(config: RouterConfig) {
@@ -113,7 +113,7 @@ export class Router {
   /**
    * Render a component into the container
    */
-  private renderComponent(component: Component): void {
+  private renderComponent(component: BaseComponent): void {
     // Clean up previous component if exists
     if (this.currentComponent) {
       this.config.container.innerHTML = "";

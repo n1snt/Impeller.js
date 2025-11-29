@@ -1,4 +1,4 @@
-import { Component } from "../core/component.js";
+import { BaseComponent } from "../core/component/index.js";
 
 /**
  * Forward declaration type for Store to avoid circular reference
@@ -39,7 +39,7 @@ export abstract class State {
  */
 export class Store<T extends State> {
   protected state: T;
-  private subscribers: Set<Component> = new Set();
+  private subscribers: Set<BaseComponent> = new Set();
 
   constructor(StateClass: new () => T) {
     this.state = new StateClass();
@@ -66,14 +66,14 @@ export class Store<T extends State> {
   /**
    * Subscribe a component to state changes
    */
-  subscribe(component: Component): void {
+  subscribe(component: BaseComponent): void {
     this.subscribers.add(component);
   }
 
   /**
    * Unsubscribe a component from state changes
    */
-  unsubscribe(component: Component): void {
+  unsubscribe(component: BaseComponent): void {
     this.subscribers.delete(component);
   }
 }
