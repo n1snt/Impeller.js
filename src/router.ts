@@ -61,7 +61,9 @@ export class Router {
     const params: QueryParams = {};
     if (!queryString) return params;
 
-    const pairs = queryString.substring(1).split("&");
+    // Remove leading ? if present (for cases where full query string is passed)
+    const cleanQuery = queryString.startsWith('?') ? queryString.substring(1) : queryString;
+    const pairs = cleanQuery.split("&");
     for (const pair of pairs) {
       const [key, value] = pair.split("=");
       if (key) {

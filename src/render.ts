@@ -79,19 +79,52 @@ export function patch(element: Node, oldVNode: VNode, newVNode: VNode): void {
     // Remove old props that are no longer present
     for (const key in oldProps) {
       if (!(key in newProps)) {
-        // @ts-ignore
-        delete element[key];
+        // Handle HTML attributes
+        if (key.startsWith('data-') || key.startsWith('aria-')) {
+          element.removeAttribute(key);
+        } else if (key === 'className') {
+          element.className = '';
+        } else {
+          // For properties, try to set to empty/undefined
+          try {
+            // @ts-ignore
+            element[key] = '';
+          } catch {
+            // Some properties can't be deleted, ignore
+          }
+        }
       }
     }
 
     // Update/add new props
     let propsChanged = false;
     for (const [key, value] of Object.entries(newProps)) {
-      // @ts-ignore
-      if (element[key] !== value) {
-        propsChanged = true;
+      // Handle HTML attributes (data-*, aria-*) using setAttribute
+      if (key.startsWith('data-') || key.startsWith('aria-')) {
+        const currentValue = element.getAttribute(key);
+        const newValue = value == null || value === false ? null : (value === true ? '' : String(value));
+        if (currentValue !== newValue) {
+          propsChanged = true;
+          if (newValue === null) {
+            element.removeAttribute(key);
+          } else {
+            element.setAttribute(key, newValue);
+          }
+        }
+      } else if (key === 'className') {
+        const newClassName = String(value || '');
+        if (element.className !== newClassName) {
+          propsChanged = true;
+          element.className = newClassName;
+        }
+      } else {
+        // Set as property for standard HTML properties and event handlers
         // @ts-ignore
-        element[key] = value;
+        if (element[key] !== value) {
+          propsChanged = true;
+          // @ts-ignore
+          element[key] = value;
+        }
       }
     }
 
@@ -182,8 +215,19 @@ export function mount(vnode: VNode, container: HTMLElement): void {
 
     // Assign props / events
     for (const [key, value] of Object.entries(vnode.props || {})) {
-      // @ts-ignore
-      el[key] = value;
+      // Handle HTML attributes (data-*, aria-*) using setAttribute
+      if (key.startsWith('data-') || key.startsWith('aria-')) {
+        if (value != null && value !== false) {
+          el.setAttribute(key, value === true ? '' : String(value));
+        }
+      } else if (key === 'className') {
+        // className is a special case - set as property
+        el.className = String(value || '');
+      } else {
+        // Set as property for standard HTML properties and event handlers
+        // @ts-ignore
+        el[key] = value;
+      }
     }
 
     // Recursively mount children (filter out falsy values)

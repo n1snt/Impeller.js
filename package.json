@@ -5,10 +5,17 @@
     "types": "dist/index.d.ts",
     "scripts": {
         "build": "tsc --build",
-        "build:clean": "rm -rf dist/"
+        "build:clean": "rm -rf dist/",
+        "test": "vitest",
+        "test:run": "vitest run",
+        "test:coverage": "vitest run --coverage"
     },
     "devDependencies": {
         "typescript": "^5.0.0",
-        "serve": "^14.2.1"
+        "serve": "^14.2.1",
+        "vitest": "^1.0.0",
+        "@vitest/ui": "^1.0.0",
+        "jsdom": "^23.0.0",
+        "@types/node": "^20.0.0"
     }
 }
