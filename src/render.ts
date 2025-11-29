@@ -95,9 +95,13 @@ export function patch(element: Node, oldVNode: VNode, newVNode: VNode): void {
       }
     }
 
-    // Patch children
-    const oldChildren = oldObj.children || [];
-    const newChildren = newObj.children || [];
+    // Patch children (filter out falsy values)
+    const oldChildren = (oldObj.children || []).filter(
+      (child) => child != null && child !== false && child !== true
+    );
+    const newChildren = (newObj.children || []).filter(
+      (child) => child != null && child !== false && child !== true
+    );
     const childNodes = Array.from(element.childNodes);
 
     // Process children: update existing, add new, remove old
@@ -138,6 +142,11 @@ export function patch(element: Node, oldVNode: VNode, newVNode: VNode): void {
  * @param container - HTML element to mount into
  */
 export function mount(vnode: VNode, container: HTMLElement): void {
+  // Guard against undefined/null/false children
+  if (vnode == null || vnode === false || vnode === true) {
+    return;
+  }
+
   // Handle primitive text nodes
   if (typeof vnode === "string" || typeof vnode === "number") {
     container.appendChild(document.createTextNode(String(vnode)));
@@ -146,7 +155,12 @@ export function mount(vnode: VNode, container: HTMLElement): void {
 
   // Handle class components
   if (typeof vnode.type === "function") {
-    const instance = new vnode.type(vnode.props);
+    // Merge children into props for components (React pattern)
+    const propsWithChildren = {
+      ...vnode.props,
+      children: vnode.children,
+    };
+    const instance = new vnode.type(propsWithChildren);
     const componentVNode = instance.render();
 
     // Create temporary container to get the root element
@@ -172,8 +186,10 @@ export function mount(vnode: VNode, container: HTMLElement): void {
       el[key] = value;
     }
 
-    // Recursively mount children
-    vnode.children.forEach((child) => mount(child, el));
+    // Recursively mount children (filter out falsy values)
+    vnode.children
+      .filter((child) => child != null && child !== false && child !== true)
+      .forEach((child) => mount(child, el));
     container.appendChild(el);
     return;
   }

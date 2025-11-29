@@ -4,6 +4,9 @@ import { Component } from "./component";
 export type VNode<P = any> =
   | string
   | number
+  | boolean
+  | null
+  | undefined
   | {
       type: string | (new (props: P) => Component<P>);
       props: P;
@@ -14,7 +17,11 @@ export type VNode<P = any> =
 export function createElement<P = any>(
   type: string | (new (props: P) => Component<P>),
   props?: P,
-  ...children: VNode[]
+  ...children: (VNode<P> | boolean | null | undefined)[]
 ): VNode<P> {
-  return { type, props: props || ({} as P), children };
+  // Filter out falsy values (null, undefined, false, true) - React pattern
+  const filteredChildren = children.filter(
+    (child): child is VNode<P> => child != null && child !== false && child !== true
+  );
+  return { type, props: props || ({} as P), children: filteredChildren };
 }

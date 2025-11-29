@@ -20,10 +20,17 @@ export class Link extends Component<LinkProps> {
   render() {
     const { to, router, className, children, ...restProps } = this.props;
 
+    // Normalize children: if array, spread it; if single value, pass it; if undefined, pass nothing
+    const normalizedChildren = children === undefined
+      ? []
+      : Array.isArray(children)
+        ? children
+        : [children];
+
     return createElement(
       "a",
       { href: to, onclick: this.handleClick, className, ...restProps },
-      ...(Array.isArray(children) ? children : children ? [children] : [])
+      ...normalizedChildren
     );
   }
 }
