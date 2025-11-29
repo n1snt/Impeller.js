@@ -1,4 +1,5 @@
 import { VNode } from "./createElement";
+import { Component } from "./component";
 
 /**
  * Mount a virtual node (VNode) into a container
@@ -15,7 +16,18 @@ export function mount(vnode: VNode, container: HTMLElement): void {
   // Handle class components
   if (typeof vnode.type === "function") {
     const instance = new vnode.type(vnode.props);
-    mount(instance.render(), container);
+    const componentVNode = instance.render();
+
+    // Create temporary container to get the root element
+    const tempContainer = document.createElement("div");
+    mount(componentVNode, tempContainer);
+
+    // Get the root element and mark component as mounted
+    const rootElement = tempContainer.firstChild as HTMLElement;
+    if (rootElement) {
+      instance._markMounted(rootElement);
+      container.appendChild(rootElement);
+    }
     return;
   }
 

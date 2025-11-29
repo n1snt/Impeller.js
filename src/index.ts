@@ -2,10 +2,7 @@ import { Component } from "./component";
 import { mount } from "./render.js";
 export { Component } from "./component";
 export { createElement, VNode } from "./createElement";
-
-// Keep track of the root component and container
-let rootComponent: Component | null = null;
-let rootContainer: HTMLElement | null = null;
+export { Store } from "./store";
 
 /**
  * Renders a component into a container.
@@ -13,18 +10,14 @@ let rootContainer: HTMLElement | null = null;
  * @param container - HTML element to mount into
  */
 export function render(component: Component, container: HTMLElement) {
-  rootComponent = component;
-  rootContainer = container;
-  mount(component.render(), container);
-}
+  // Clear container
+  container.innerHTML = "";
+  // Mount the component's render output directly
+  const vnode = component.render();
+  mount(vnode, container);
 
-/**
- * Re-renders the root component (called after setState)
- */
-export function rerender() {
-  if (!rootComponent || !rootContainer) return;
-
-  // Naive full re-render for now
-  rootContainer.innerHTML = "";
-  mount(rootComponent.render(), rootContainer);
+  // Mark the root element as the component's element
+  if (container.firstChild instanceof HTMLElement) {
+    component._markMounted(container.firstChild);
+  }
 }

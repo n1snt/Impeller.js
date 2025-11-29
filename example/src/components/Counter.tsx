@@ -1,10 +1,10 @@
-import { Component, createElement, render } from "small";
+import { Component, createElement } from "small";
 
-interface AppState {
+interface CounterState {
     count: number;
 }
 
-class App extends Component<{}, AppState> {
+export class Counter extends Component<{}, CounterState> {
     constructor() {
         super();
         this.state = { count: 0 };
@@ -18,21 +18,14 @@ class App extends Component<{}, AppState> {
         this.setState({ count: this.state.count - 1 });
     };
 
-    reset = () => {
-        this.setState({ count: 0 });
-    };
-
     render() {
         return (
-            <div>
-                <h1>Small Framework!</h1>
-                <h2>{this.state.count}</h2>
+            <div style="border: 2px solid blue; padding: 10px; margin: 10px;">
+                <h3>Counter (Local State)</h3>
+                <p>Count: {this.state.count}</p>
                 <button onclick={this.increment}>Increment</button>
                 <button onclick={this.decrement}>Decrement</button>
-                <button onclick={this.reset}>Reset</button>
             </div>
         );
     }
 }
-
-render(new App(), document.getElementById("app")!);

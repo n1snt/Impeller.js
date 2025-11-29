@@ -14,7 +14,7 @@
         "jsxFactory": "createElement"
     },
     "include": [
-        "main.tsx",
+        "src/**/*",
         "jsx.d.ts"
     ],
     "exclude": []
