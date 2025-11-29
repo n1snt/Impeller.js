@@ -1,4 +1,4 @@
-import { Component } from "small";
+import { Component } from "impeller";
 
 export class StaticComponent extends Component {
     render() {

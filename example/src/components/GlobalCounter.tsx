@@ -1,4 +1,4 @@
-import { Component } from "small";
+import { Component } from "impeller";
 import { appStore } from "../stores/appStore";
 
 export class GlobalCounter extends Component {

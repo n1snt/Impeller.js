@@ -1,4 +1,4 @@
-import { Component, Link, Router } from "small";
+import { Component, Link, Router } from "impeller";
 import { Counter, GlobalCounter, StaticComponent } from "../components";
 
 interface CountersProps {

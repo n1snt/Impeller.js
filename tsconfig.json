@@ -12,7 +12,8 @@
         "moduleResolution": "bundler"
     },
     "include": [
-        "src"
+        "src",
+        "src/jsx.d.ts"
     ],
     "exclude": [
         "src/**/__tests__/**",

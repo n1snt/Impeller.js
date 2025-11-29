@@ -1,4 +1,4 @@
-import { Component, Link, Router } from "small";
+import { Component, Link, Router } from "impeller";
 
 interface HomeProps {
     router: Router;
@@ -9,7 +9,7 @@ export class Home extends Component<HomeProps> {
         return (
             <div>
                 <h1>Home Page</h1>
-                <p>Welcome to the Small Framework Router!</p>
+                <p>Welcome to the Impeller Framework Router!</p>
                 <nav>
                     <Link router={this.props.router} to="/about">About</Link> |{" "}
                     <Link router={this.props.router} to="/counters">Counters</Link> |{" "}

@@ -1,7 +1,7 @@
 import type { Plugin } from 'vite';
 
 /**
- * Vite plugin that automatically injects `import { createElement } from "small";`
+ * Vite plugin that automatically injects `import { createElement } from "impeller";`
  * at the top of TSX/JSX files if it's not already present.
  */
 export function autoImportCreateElement(): Plugin {
@@ -14,8 +14,8 @@ export function autoImportCreateElement(): Plugin {
         return null;
       }
 
-      // Check if createElement is already imported from "small"
-      const hasCreateElementImport = /import\s+.*createElement.*from\s+["']small["']/.test(code);
+      // Check if createElement is already imported from "impeller"
+      const hasCreateElementImport = /import\s+.*createElement.*from\s+["']impeller["']/.test(code);
 
       if (hasCreateElementImport) {
         return null; // Already imported, no need to add
@@ -28,16 +28,16 @@ export function autoImportCreateElement(): Plugin {
         return null; // No JSX, no need for createElement
       }
 
-      // Check if there's already an import from "small" (but without createElement)
-      const smallImportMatch = code.match(/^import\s+{([^}]+)}\s+from\s+["']small["'];?\s*\n/m);
+      // Check if there's already an import from "impeller" (but without createElement)
+      const smallImportMatch = code.match(/^import\s+{([^}]+)}\s+from\s+["']impeller["'];?\s*\n/m);
 
       if (smallImportMatch) {
         // Add createElement to the existing import
         const existingImports = smallImportMatch[1].trim();
         const newImports = `{ createElement, ${existingImports} }`;
         const newCode = code.replace(
-          /^import\s+{([^}]+)}\s+from\s+["']small["'];?\s*\n/m,
-          `import ${newImports} from "small";\n`
+          /^import\s+{([^}]+)}\s+from\s+["']impeller["'];?\s*\n/m,
+          `import ${newImports} from "impeller";\n`
         );
 
         return {
@@ -54,7 +54,7 @@ export function autoImportCreateElement(): Plugin {
         const insertPosition = importMatch.index! + importMatch[0].length;
         const newCode =
           code.slice(0, insertPosition) +
-          'import { createElement } from "small";\n' +
+          'import { createElement } from "impeller";\n' +
           code.slice(insertPosition);
 
         return {
@@ -64,7 +64,7 @@ export function autoImportCreateElement(): Plugin {
       } else {
         // No imports found, add at the very beginning
         return {
-          code: 'import { createElement } from "small";\n' + code,
+          code: 'import { createElement } from "impeller";\n' + code,
           map: null,
         };
       }

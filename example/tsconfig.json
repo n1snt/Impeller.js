@@ -15,7 +15,7 @@
     },
     "include": [
         "src/**/*",
-        "jsx.d.ts"
+        "../src/jsx.d.ts"
     ],
     "exclude": []
 }

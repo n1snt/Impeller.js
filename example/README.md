@@ -1,6 +1,6 @@
-# Small Framework Example
+# Impeller Framework Example
 
-This example demonstrates the Small framework with component-level updates and global state management.
+This example demonstrates the Impeller framework with component-level updates and global state management.
 
 ## Project Structure
 
@@ -60,7 +60,7 @@ A static component that never updates, demonstrating that unchanged components r
 ## Store Usage
 
 ```tsx
-import { Store } from "small";
+import { Store } from "impeller";
 
 // Create a store
 const store = new Store({ count: 0 });

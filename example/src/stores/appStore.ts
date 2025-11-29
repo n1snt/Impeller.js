@@ -1,4 +1,4 @@
-import { State, Store } from "small";
+import { State, Store } from "impeller";
 
 /**
  * App Store State - defines state properties

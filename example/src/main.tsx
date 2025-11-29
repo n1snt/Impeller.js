@@ -1,4 +1,4 @@
-import { Router } from "small";
+import { Router } from "impeller";
 import { About, Counters, Home, NotFound, User } from "./pages";
 
 // Create router instance

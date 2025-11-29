@@ -1,6 +1,4 @@
-import { Component } from "small";
-import { Link } from "small";
-import { Router } from "small";
+import { Component, Link, Router } from "impeller";
 
 interface AboutProps {
     router: Router;

@@ -1,5 +1,5 @@
 {
-    "name": "small-example",
+    "name": "impeller-example",
     "version": "0.1.0",
     "type": "module",
     "scripts": {
@@ -10,7 +10,7 @@
         "clean": "rm -rf dist"
     },
     "dependencies": {
-        "small": "file:.."
+        "impeller": "file:.."
     },
     "devDependencies": {
         "typescript": "^5.0.0",

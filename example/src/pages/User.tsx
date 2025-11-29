@@ -1,4 +1,4 @@
-import { Component, Link, Router } from "small";
+import { Component, Link, Router } from "impeller";
 
 interface UserProps {
     router: Router;
