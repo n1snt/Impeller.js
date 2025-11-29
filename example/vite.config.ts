@@ -9,5 +9,7 @@ export default defineConfig({
     jsx: 'transform',
     jsxFactory: 'createElement',
     jsxFragment: 'Fragment'
-  }
+  },
+  // Support History API routing - serve index.html for all routes
+  appType: 'spa'
 });

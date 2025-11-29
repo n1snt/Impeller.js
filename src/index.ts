@@ -3,6 +3,8 @@ import { mount } from "./render.js";
 export { Component } from "./component";
 export { createElement, VNode } from "./createElement";
 export { Store } from "./store";
+export { Router, RouterConfig, RouteParams, QueryParams } from "./router";
+export { Link, LinkProps } from "./Link";
 
 /**
  * Renders a component into a container.
