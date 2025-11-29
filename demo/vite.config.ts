@@ -1,5 +1,5 @@
 import { defineConfig } from 'vite';
-import { autoImportCreateElement } from './vite-plugin-auto-import';
+import { autoImportCreateElement } from 'impeller/vite-plugin';
 
 export default defineConfig({
   server: {
