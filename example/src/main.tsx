@@ -1,11 +1,12 @@
 import { Router } from "small";
-import { Home, About, User, NotFound } from "./pages";
+import { About, Counters, Home, NotFound, User } from "./pages";
 
 // Create router instance
 const router = new Router({
   routes: {
     "/": Home,
     "/about": About,
+    "/counters": Counters,
     "/users/:id": User,
   },
   container: document.getElementById("app")!,
