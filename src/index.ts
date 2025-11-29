@@ -4,7 +4,7 @@ export { Component } from "./core/component.js";
 export { createElement, VNode } from "./core/createElement.js";
 export { Link, LinkProps } from "./router/Link.jsx";
 export { QueryParams, RouteParams, Router, RouterConfig } from "./router/router.js";
-export { Store } from "./store/store.js";
+export { State, Store } from "./store/store.js";
 
 /**
  * Renders a component into a container.

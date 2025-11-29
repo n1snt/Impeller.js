@@ -10,10 +10,6 @@ export class GlobalCounter extends Component {
         appStore.unsubscribe(this);
     }
 
-    incrementGlobal = () => {
-        appStore.setState({ globalCount: appStore.getState().globalCount + 1 });
-    };
-
     render() {
         const state = appStore.getState();
         return (
@@ -21,7 +17,8 @@ export class GlobalCounter extends Component {
                 <h3>Global Counter (Store)</h3>
                 <p>Global Count: {state.globalCount}</p>
                 <p>Message: {state.message}</p>
-                <button onclick={this.incrementGlobal}>Increment Global</button>
+                <button onclick={() => appStore.increment()}>Increment Global</button>
+                <button onclick={() => appStore.decrement()}>Decrement Global</button>
             </div>
         );
     }
