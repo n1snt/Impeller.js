@@ -32,8 +32,10 @@ export class CodeExample extends Component<CodeExampleProps> {
     if (codeElement) {
       const language = this.detectLanguage();
       codeElement.className = `language-${language} text-sm font-mono leading-relaxed`;
-      codeElement.textContent = this.props.code;
-      Prism.highlightElement(codeElement, false);
+
+      // Use Prism.highlight() to get the highlighted HTML directly
+      const highlighted = Prism.highlight(this.props.code, Prism.languages[language] || Prism.languages.typescript, language);
+      codeElement.innerHTML = highlighted;
     }
   }
 
@@ -78,9 +80,7 @@ export class CodeExample extends Component<CodeExampleProps> {
           <span className="text-gray-600 dark:text-gray-400 text-sm">{this.props.title}</span>
         </div>
         <pre className="p-4 overflow-x-auto bg-white dark:bg-black m-0">
-          <code className={`language-${language} text-sm font-mono leading-relaxed`}>
-            {this.props.code}
-          </code>
+          <code className={`language-${language} text-sm font-mono leading-relaxed`}></code>
         </pre>
       </div>
     );

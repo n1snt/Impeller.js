@@ -22,10 +22,6 @@ export class Home extends Component<HomeProps> {
                 description="Build components using ES6 classes with inheritance, encapsulation, and method definitions."
               />
               <FeatureCard
-                title="Component-Level Updates"
-                description="Only components that change re-render, maintaining efficient performance through object-oriented state management."
-              />
-              <FeatureCard
                 title="Built-in Router"
                 description="Client-side routing with route parameters and query string support. Navigate seamlessly between pages."
               />
