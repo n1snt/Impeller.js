@@ -1,0 +1,21 @@
+{
+    "extends": "../tsconfig.json",
+    "compilerOptions": {
+        "outDir": "./dist",
+        "declaration": false,
+        "module": "ESNext",
+        "target": "ESNext",
+        "rootDir": ".",
+        "moduleResolution": "bundler",
+        "esModuleInterop": true,
+        "skipLibCheck": true,
+        "isolatedModules": true,
+        "jsx": "react",
+        "jsxFactory": "createElement"
+    },
+    "include": [
+        "src/**/*",
+        "../src/jsx.d.ts"
+    ],
+    "exclude": []
+}
