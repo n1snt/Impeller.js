@@ -1,7 +1,5 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
-import { Store } from '../src/store';
-import { Component } from '../src/component';
-import { createElement } from '../src/createElement';
+import { Store, Component, createElement } from '../src/index';
 
 describe('Store', () => {
   it('should initialize with initial state', () => {

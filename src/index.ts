@@ -1,10 +1,10 @@
-import { Component } from "./component";
-import { mount } from "./render.js";
-export { Component } from "./component";
-export { createElement, VNode } from "./createElement";
-export { Store } from "./store";
-export { Router, RouterConfig, RouteParams, QueryParams } from "./router";
-export { Link, LinkProps } from "./Link";
+import { Component } from "./core/component.js";
+import { mount } from "./core/render.js";
+export { Component } from "./core/component.js";
+export { createElement, VNode } from "./core/createElement.js";
+export { Link, LinkProps } from "./router/Link.jsx";
+export { QueryParams, RouteParams, Router, RouterConfig } from "./router/router.js";
+export { Store } from "./store/store.js";
 
 /**
  * Renders a component into a container.

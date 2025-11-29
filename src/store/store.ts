@@ -1,4 +1,4 @@
-import { Component } from "./component";
+import { Component } from "../core/component.js";
 
 /**
  * Simple store with observer pattern for global state management

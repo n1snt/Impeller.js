@@ -1,4 +1,4 @@
-import { Component } from "./component";
+import type { Component } from "./component.js";
 
 // Type for a VDOM node
 export type VNode<P = any> =

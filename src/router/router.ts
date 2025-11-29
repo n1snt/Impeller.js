@@ -1,5 +1,5 @@
-import { Component } from "./component";
-import { render } from "./index";
+import { Component } from "../core/component.js";
+import { render } from "../index.js";
 
 export interface RouterConfig {
   routes: { [path: string]: new (props: any) => Component };

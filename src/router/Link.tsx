@@ -1,5 +1,5 @@
-import { Component, createElement } from "./index";
-import { Router } from "./router";
+import { Component, createElement } from "../index.js";
+import { Router } from "./router.js";
 
 export interface LinkProps {
   to: string;

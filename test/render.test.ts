@@ -1,7 +1,7 @@
 import { describe, it, expect, beforeEach } from 'vitest';
-import { mount, patch } from '../src/render';
-import { createElement, VNode } from '../src/createElement';
-import { Component } from '../src/component';
+import { mount, patch } from '../src/core/render';
+import { createElement, VNode } from '../src/index';
+import { Component } from '../src/index';
 
 describe('mount', () => {
   let container: HTMLElement;

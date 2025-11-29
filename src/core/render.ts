@@ -1,4 +1,4 @@
-import { VNode } from "./createElement";
+import { VNode } from "./createElement.js";
 
 /**
  * Patch (update) the DOM based on differences between old and new VNodes

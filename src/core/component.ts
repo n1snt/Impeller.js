@@ -1,5 +1,5 @@
 import { mount, patch } from "./render.js";
-import { VNode } from "./createElement";
+import { VNode } from "./createElement.js";
 
 // Generic Component class
 export class Component<P = {}, S = {}> {

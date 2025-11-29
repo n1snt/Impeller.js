@@ -1,6 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { createElement, VNode } from '../src/createElement';
-import { Component } from '../src/component';
+import { createElement, VNode, Component } from '../src/index';
 
 describe('createElement', () => {
   it('should create a VNode for a simple HTML element', () => {
