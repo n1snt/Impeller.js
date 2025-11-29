@@ -1,5 +1,5 @@
 import { Component, Router } from "impeller";
-import { CodeExample, FeatureCard, Header, Hero } from "../components";
+import { CodeExample, FeatureCard, Hero, ThemeToggle } from "../components";
 
 interface HomeProps {
   router?: Router;
@@ -8,14 +8,14 @@ interface HomeProps {
 export class Home extends Component<HomeProps> {
   render() {
     return (
-      <div className="min-h-screen bg-white">
-        <Header router={this.props.router} />
+      <div className="min-h-screen bg-white dark:bg-black">
+        <ThemeToggle />
         <Hero />
 
         <main className="max-w-3xl mx-auto px-6 pb-16">
           {/* Features - Show value first */}
           <section className="mb-16">
-            <h2 className="text-2xl font-semibold mb-4 text-gray-900">Features</h2>
+            <h2 className="text-2xl font-semibold mb-4 text-gray-900 dark:text-gray-100">Features</h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <FeatureCard
                 title="Class-Based Components"
@@ -46,14 +46,14 @@ export class Home extends Component<HomeProps> {
 
           {/* Object-Oriented - Core philosophy */}
           <section className="mb-16">
-            <h2 className="text-2xl font-semibold mb-4 text-gray-900">Object-Oriented by Design</h2>
-            <p className="text-gray-700 mb-4 leading-relaxed">
+            <h2 className="text-2xl font-semibold mb-4 text-gray-900 dark:text-gray-100">Object-Oriented by Design</h2>
+            <p className="text-gray-700 dark:text-gray-300 mb-4 leading-relaxed">
               Impeller embraces object-oriented programming principles. Every component is a class that extends
-              <code className="bg-gray-100 px-1.5 py-0.5 rounded text-sm font-mono mx-1">Component</code> or
-              <code className="bg-gray-100 px-1.5 py-0.5 rounded text-sm font-mono mx-1">BaseComponent</code>.
+              <code className="bg-gray-100 dark:bg-gray-900 dark:border dark:border-gray-800 px-1.5 py-0.5 rounded text-sm font-mono mx-1 text-gray-900 dark:text-gray-100">Component</code> or
+              <code className="bg-gray-100 dark:bg-gray-900 dark:border dark:border-gray-800 px-1.5 py-0.5 rounded text-sm font-mono mx-1 text-gray-900 dark:text-gray-100">BaseComponent</code>.
               This approach provides clear inheritance hierarchies, encapsulation, and polymorphism.
             </p>
-            <p className="text-gray-700 mb-4 leading-relaxed">
+            <p className="text-gray-700 dark:text-gray-300 mb-4 leading-relaxed">
               Components manage their own state through instance properties and methods. The framework's
               architecture encourages composition over configuration, making your code more maintainable and
               easier to reason about.
@@ -62,7 +62,7 @@ export class Home extends Component<HomeProps> {
 
           {/* Installation - How to get started */}
           <section className="mb-16">
-            <h2 className="text-2xl font-semibold mb-4 text-gray-900">Installation</h2>
+            <h2 className="text-2xl font-semibold mb-4 text-gray-900 dark:text-gray-100">Installation</h2>
             <CodeExample
               title="Terminal"
               code={"npm install impeller"}
@@ -71,9 +71,9 @@ export class Home extends Component<HomeProps> {
 
           {/* Basic Usage - Quick start example */}
           <section className="mb-16">
-            <h2 className="text-2xl font-semibold mb-4 text-gray-900">Basic Usage</h2>
-            <p className="text-gray-700 mb-4 leading-relaxed">
-              Create components by extending the <code className="bg-gray-100 px-1.5 py-0.5 rounded text-sm font-mono mx-1">Component</code> class.
+            <h2 className="text-2xl font-semibold mb-4 text-gray-900 dark:text-gray-100">Basic Usage</h2>
+            <p className="text-gray-700 dark:text-gray-300 mb-4 leading-relaxed">
+              Create components by extending the <code className="bg-gray-100 dark:bg-gray-900 dark:border dark:border-gray-800 px-1.5 py-0.5 rounded text-sm font-mono mx-1 text-gray-900 dark:text-gray-100">Component</code> class.
             </p>
             <CodeExample
               title="Counter.tsx"
@@ -90,8 +90,8 @@ export class Home extends Component<HomeProps> {
 
           {/* Router - Advanced feature */}
           <section className="mb-16">
-            <h2 className="text-2xl font-semibold mb-4 text-gray-900">Router</h2>
-            <p className="text-gray-700 mb-4 leading-relaxed">
+            <h2 className="text-2xl font-semibold mb-4 text-gray-900 dark:text-gray-100">Router</h2>
+            <p className="text-gray-700 dark:text-gray-300 mb-4 leading-relaxed">
               Set up client-side routing with route parameters and query string support.
             </p>
             <CodeExample
