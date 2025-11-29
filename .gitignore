@@ -1,0 +1,5 @@
+node_modules/
+dist/
+example/dist/
+example/tsconfig.tsbuildinfo
+example/.vite/

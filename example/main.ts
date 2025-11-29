@@ -1,8 +1,10 @@
-import { Component } from "../src/component.js";
-import { createElement } from "../src/createElement.js";
-import { render } from "../src/index.js";
+import { Component, createElement, render } from "small";
 
-class App extends Component {
+interface AppState {
+    count: number;
+}
+
+class App extends Component<{}, AppState> {
     constructor() {
         super();
         this.state = { count: 0 };
@@ -31,4 +33,4 @@ class App extends Component {
     }
 }
 
-render(new App(), document.getElementById("app"));
+render(new App(), document.getElementById("app")!);
