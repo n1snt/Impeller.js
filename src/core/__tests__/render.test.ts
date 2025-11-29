@@ -200,3 +200,220 @@ describe('patch', () => {
     expect(container.textContent).toBe('Text');
   });
 });
+
+describe('SVG rendering', () => {
+  let container: HTMLElement;
+
+  beforeEach(() => {
+    container = document.createElement('div');
+    document.body.appendChild(container);
+  });
+
+  it('should mount SVG element with correct namespace', () => {
+    const vnode = createElement('svg', { viewBox: '0 0 24 24' });
+    mount(vnode, container);
+    const svg = container.firstChild as SVGElement;
+    expect(svg).toBeInstanceOf(SVGElement);
+    expect(svg.namespaceURI).toBe('http://www.w3.org/2000/svg');
+    expect(svg.tagName).toBe('svg');
+  });
+
+  it('should set SVG attributes correctly', () => {
+    const vnode = createElement('svg', {
+      viewBox: '0 0 24 24',
+      width: '24',
+      height: '24'
+    });
+    mount(vnode, container);
+    const svg = container.firstChild as SVGElement;
+    expect(svg.getAttribute('viewBox')).toBe('0 0 24 24');
+    expect(svg.getAttribute('width')).toBe('24');
+    expect(svg.getAttribute('height')).toBe('24');
+  });
+
+  it('should handle SVG path element with path data', () => {
+    const vnode = createElement('path', {
+      d: 'M12 2L2 7v10c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-10-5z',
+      fill: 'currentColor'
+    });
+    mount(vnode, container);
+    const path = container.firstChild as SVGElement;
+    expect(path).toBeInstanceOf(SVGElement);
+    expect(path.tagName.toLowerCase()).toBe('path');
+    expect(path.namespaceURI).toBe('http://www.w3.org/2000/svg');
+    expect(path.getAttribute('d')).toBe('M12 2L2 7v10c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-10-5z');
+    expect(path.getAttribute('fill')).toBe('currentColor');
+  });
+
+  it('should handle SVG stroke attributes', () => {
+    const vnode = createElement('path', {
+      stroke: 'black',
+      strokeWidth: '2',
+      strokeLinecap: 'round',
+      strokeLinejoin: 'round'
+    });
+    mount(vnode, container);
+    const path = container.firstChild as SVGElement;
+    expect(path.getAttribute('stroke')).toBe('black');
+    expect(path.getAttribute('strokeWidth')).toBe('2');
+    expect(path.getAttribute('strokeLinecap')).toBe('round');
+    expect(path.getAttribute('strokeLinejoin')).toBe('round');
+  });
+
+  it('should handle className on SVG elements as class attribute', () => {
+    const vnode = createElement('svg', { className: 'w-5 h-5' });
+    mount(vnode, container);
+    const svg = container.firstChild as SVGElement;
+    expect(svg.getAttribute('class')).toBe('w-5 h-5');
+    // SVGElement has className as SVGAnimatedString, but we use class attribute
+    expect(svg.getAttribute('class')).toBe('w-5 h-5');
+  });
+
+  it('should mount nested SVG elements', () => {
+    const vnode = createElement('svg', { viewBox: '0 0 24 24' },
+      createElement('path', { d: 'M12 2L2 7' }),
+      createElement('circle', { cx: '12', cy: '12', r: '10' })
+    );
+    mount(vnode, container);
+    const svg = container.firstChild as SVGElement;
+    expect(svg.children.length).toBe(2);
+    expect(svg.children[0]).toBeInstanceOf(SVGElement);
+    expect(svg.children[0].tagName.toLowerCase()).toBe('path');
+    expect(svg.children[0].namespaceURI).toBe('http://www.w3.org/2000/svg');
+    expect(svg.children[1]).toBeInstanceOf(SVGElement);
+    expect(svg.children[1].tagName.toLowerCase()).toBe('circle');
+    expect(svg.children[1].namespaceURI).toBe('http://www.w3.org/2000/svg');
+  });
+
+  it('should mount SVG element within HTML element', () => {
+    const vnode = createElement('div', null,
+      createElement('svg', { viewBox: '0 0 24 24' },
+        createElement('path', { d: 'M12 2' })
+      )
+    );
+    mount(vnode, container);
+    const div = container.firstChild as HTMLElement;
+    const svg = div.firstChild as SVGElement;
+    expect(svg).toBeInstanceOf(SVGElement);
+    expect(svg.namespaceURI).toBe('http://www.w3.org/2000/svg');
+    const path = svg.firstChild as SVGElement;
+    expect(path).toBeInstanceOf(SVGElement);
+    expect(path.tagName.toLowerCase()).toBe('path');
+    expect(path.namespaceURI).toBe('http://www.w3.org/2000/svg');
+    expect(path.getAttribute('d')).toBe('M12 2');
+  });
+
+  it('should mount component that renders SVG', () => {
+    class IconComponent extends Component {
+      render() {
+        return createElement('svg', { viewBox: '0 0 24 24', className: 'icon' },
+          createElement('path', { d: 'M12 2', fill: 'currentColor' })
+        );
+      }
+    }
+    const vnode = createElement(IconComponent);
+    mount(vnode, container);
+    const svg = container.firstChild as SVGElement;
+    expect(svg).toBeInstanceOf(SVGElement);
+    expect(svg.namespaceURI).toBe('http://www.w3.org/2000/svg');
+    expect(svg.getAttribute('class')).toBe('icon');
+    const path = svg.firstChild as SVGElement;
+    expect(path.tagName.toLowerCase()).toBe('path');
+    expect(path.getAttribute('fill')).toBe('currentColor');
+  });
+
+  it('should patch SVG element attributes', () => {
+    const oldVNode = createElement('svg', { viewBox: '0 0 24 24', width: '24' });
+    const newVNode = createElement('svg', { viewBox: '0 0 48 48', width: '48', height: '48' });
+    mount(oldVNode, container);
+    const svg = container.firstChild as SVGElement;
+    patch(svg, oldVNode, newVNode);
+    expect(svg.getAttribute('viewBox')).toBe('0 0 48 48');
+    expect(svg.getAttribute('width')).toBe('48');
+    expect(svg.getAttribute('height')).toBe('48');
+  });
+
+  it('should patch SVG className', () => {
+    const oldVNode = createElement('svg', { className: 'old-class' });
+    const newVNode = createElement('svg', { className: 'new-class' });
+    mount(oldVNode, container);
+    const svg = container.firstChild as SVGElement;
+    patch(svg, oldVNode, newVNode);
+    expect(svg.getAttribute('class')).toBe('new-class');
+  });
+
+  it('should patch SVG children', () => {
+    const oldVNode = createElement('svg', { viewBox: '0 0 24 24' },
+      createElement('path', { d: 'M12 2' })
+    );
+    const newVNode = createElement('svg', { viewBox: '0 0 24 24' },
+      createElement('path', { d: 'M12 2' }),
+      createElement('circle', { cx: '12', cy: '12', r: '10' })
+    );
+    mount(oldVNode, container);
+    const svg = container.firstChild as SVGElement;
+    patch(svg, oldVNode, newVNode);
+    expect(svg.children.length).toBe(2);
+    expect(svg.children[0]).toBeInstanceOf(SVGElement);
+    expect(svg.children[0].tagName.toLowerCase()).toBe('path');
+    expect(svg.children[1]).toBeInstanceOf(SVGElement);
+    expect(svg.children[1].tagName.toLowerCase()).toBe('circle');
+  });
+
+  it('should replace HTML element with SVG element', () => {
+    const oldVNode = createElement('div', { id: 'old' });
+    const newVNode = createElement('svg', { viewBox: '0 0 24 24' });
+    mount(oldVNode, container);
+    const oldElement = container.firstChild as HTMLElement;
+    patch(oldElement, oldVNode, newVNode);
+    const svg = container.firstChild as SVGElement;
+    expect(svg).toBeInstanceOf(SVGElement);
+    expect(svg.namespaceURI).toBe('http://www.w3.org/2000/svg');
+  });
+
+  it('should replace SVG element with HTML element', () => {
+    const oldVNode = createElement('svg', { viewBox: '0 0 24 24' });
+    const newVNode = createElement('div', { id: 'new' });
+    mount(oldVNode, container);
+    const oldElement = container.firstChild as SVGElement;
+    patch(oldElement, oldVNode, newVNode);
+    const div = container.firstChild as HTMLElement;
+    expect(div).toBeInstanceOf(HTMLDivElement);
+    expect(div.id).toBe('new');
+  });
+
+  it('should handle multiple SVG elements with different attributes', () => {
+    const vnode = createElement('div', null,
+      createElement('svg', { viewBox: '0 0 24 24', className: 'icon-1' },
+        createElement('path', { d: 'M12 2', fill: 'red' })
+      ),
+      createElement('svg', { viewBox: '0 0 48 48', className: 'icon-2' },
+        createElement('circle', { cx: '24', cy: '24', r: '20', fill: 'blue' })
+      )
+    );
+    mount(vnode, container);
+    const div = container.firstChild as HTMLElement;
+    expect(div.children.length).toBe(2);
+    
+    const svg1 = div.children[0] as SVGElement;
+    expect(svg1.getAttribute('class')).toBe('icon-1');
+    expect(svg1.getAttribute('viewBox')).toBe('0 0 24 24');
+    
+    const svg2 = div.children[1] as SVGElement;
+    expect(svg2.getAttribute('class')).toBe('icon-2');
+    expect(svg2.getAttribute('viewBox')).toBe('0 0 48 48');
+  });
+
+  it('should handle SVG elements with data and aria attributes', () => {
+    const vnode = createElement('svg', {
+      'data-testid': 'test-svg',
+      'aria-label': 'Test icon',
+      viewBox: '0 0 24 24'
+    });
+    mount(vnode, container);
+    const svg = container.firstChild as SVGElement;
+    expect(svg.getAttribute('data-testid')).toBe('test-svg');
+    expect(svg.getAttribute('aria-label')).toBe('Test icon');
+    expect(svg.getAttribute('viewBox')).toBe('0 0 24 24');
+  });
+});
