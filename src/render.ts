@@ -1,5 +1,136 @@
 import { VNode } from "./createElement";
-import { Component } from "./component";
+
+/**
+ * Patch (update) the DOM based on differences between old and new VNodes
+ * @param element - The DOM element to update
+ * @param oldVNode - The previous VNode
+ * @param newVNode - The new VNode
+ */
+export function patch(element: Node, oldVNode: VNode, newVNode: VNode): void {
+  // Both are primitive values (text nodes)
+  if (
+    (typeof oldVNode === "string" || typeof oldVNode === "number") &&
+    (typeof newVNode === "string" || typeof newVNode === "number")
+  ) {
+    if (oldVNode !== newVNode) {
+      if (element.nodeType === Node.TEXT_NODE) {
+        element.textContent = String(newVNode);
+      }
+    }
+    return;
+  }
+
+  // Type changed: need to replace
+  if (
+    typeof oldVNode === "string" ||
+    typeof oldVNode === "number" ||
+    typeof newVNode === "string" ||
+    typeof newVNode === "number"
+  ) {
+    // Type mismatch - replace the node
+    const parent = element.parentNode;
+    if (!parent) return;
+
+    const nextSibling = element.nextSibling;
+    const tempContainer = document.createElement("div");
+    mount(newVNode, tempContainer);
+    const newElement = tempContainer.firstChild;
+
+    if (newElement) {
+      parent.replaceChild(newElement, element);
+    }
+    return;
+  }
+
+  // Both are objects (elements or components)
+  const oldObj = oldVNode as { type: any; props: any; children: VNode[] };
+  const newObj = newVNode as { type: any; props: any; children: VNode[] };
+
+  // Type changed: replace
+  if (oldObj.type !== newObj.type) {
+    const parent = element.parentNode;
+    if (!parent) return;
+
+    const nextSibling = element.nextSibling;
+    const tempContainer = document.createElement("div");
+    mount(newVNode, tempContainer);
+    const newElement = tempContainer.firstChild;
+
+    if (newElement) {
+      parent.replaceChild(newElement, element);
+    }
+    return;
+  }
+
+  // Same type - update in place
+  // Handle component types
+  if (typeof oldObj.type === "function") {
+    // For components, we rely on their own update mechanism
+    // This shouldn't be called directly, but handle gracefully
+    return;
+  }
+
+  // Handle HTML elements
+  if (typeof oldObj.type === "string" && element instanceof HTMLElement) {
+    // Update props/attributes
+    const oldProps = oldObj.props || {};
+    const newProps = newObj.props || {};
+
+    // Remove old props that are no longer present
+    for (const key in oldProps) {
+      if (!(key in newProps)) {
+        // @ts-ignore
+        delete element[key];
+      }
+    }
+
+    // Update/add new props
+    let propsChanged = false;
+    for (const [key, value] of Object.entries(newProps)) {
+      // @ts-ignore
+      if (element[key] !== value) {
+        propsChanged = true;
+        // @ts-ignore
+        element[key] = value;
+      }
+    }
+
+    // Patch children
+    const oldChildren = oldObj.children || [];
+    const newChildren = newObj.children || [];
+    const childNodes = Array.from(element.childNodes);
+
+    // Process children: update existing, add new, remove old
+    // We need to process removals from the end to avoid index shifting issues
+    const minLength = Math.min(oldChildren.length, newChildren.length);
+
+    // Update existing children
+    for (let i = 0; i < minLength; i++) {
+      if (childNodes[i]) {
+        patch(childNodes[i], oldChildren[i], newChildren[i]);
+      }
+    }
+
+    // Add new children
+    for (let i = minLength; i < newChildren.length; i++) {
+      const tempContainer = document.createElement("div");
+      mount(newChildren[i], tempContainer);
+      const newChild = tempContainer.firstChild;
+      if (newChild) {
+        element.appendChild(newChild);
+      }
+    }
+
+    // Remove old children (from end to avoid index shifting)
+    for (let i = childNodes.length - 1; i >= minLength; i--) {
+      if (childNodes[i]) {
+        element.removeChild(childNodes[i]);
+      }
+    }
+
+    return;
+  }
+}
 
 /**
  * Mount a virtual node (VNode) into a container
@@ -25,7 +156,7 @@ export function mount(vnode: VNode, container: HTMLElement): void {
     // Get the root element and mark component as mounted
     const rootElement = tempContainer.firstChild as HTMLElement;
     if (rootElement) {
-      instance._markMounted(rootElement);
+      instance._markMounted(rootElement, componentVNode);
       container.appendChild(rootElement);
     }
     return;

@@ -1,4 +1,5 @@
-import { mount } from "./render.js";
+import { mount, patch } from "./render.js";
+import { VNode } from "./createElement";
 
 // Generic Component class
 export class Component<P = {}, S = {}> {
@@ -6,6 +7,7 @@ export class Component<P = {}, S = {}> {
   state: S;
   protected element: HTMLElement | null = null; // Track our DOM element
   private mounted: boolean = false;
+  private previousVNode: VNode | null = null; // Track previous VNode for diffing
 
   constructor(props: P = {} as P) {
     this.props = props;
@@ -18,32 +20,35 @@ export class Component<P = {}, S = {}> {
     this.update(); // Update only this component
   }
 
-  // Update this component's DOM
+  // Update this component's DOM using fine-grained patching
   update() {
     if (!this.element || !this.element.parentNode) return;
 
     const newVNode = this.render();
-    const parent = this.element.parentNode;
-    const nextSibling = this.element.nextSibling;
 
-    // Remove old element
-    parent.removeChild(this.element);
-
-    // Create temporary container for new DOM
-    const tempContainer = document.createElement("div");
-    mount(newVNode, tempContainer);
-
-    // Get the new element (first child of temp container)
-    const newElement = tempContainer.firstChild as HTMLElement;
-
-    // Insert new element at the same position
-    if (nextSibling) {
-      parent.insertBefore(newElement, nextSibling);
+    // If we have a previous VNode, patch the DOM
+    if (this.previousVNode !== null) {
+      patch(this.element, this.previousVNode, newVNode);
     } else {
-      parent.appendChild(newElement);
+      // First update: need to replace (shouldn't happen, but safety check)
+      const parent = this.element.parentNode;
+      const nextSibling = this.element.nextSibling;
+
+      const tempContainer = document.createElement("div");
+      mount(newVNode, tempContainer);
+      const newElement = tempContainer.firstChild as HTMLElement;
+
+      parent?.removeChild(this.element);
+      if (nextSibling) {
+        parent?.insertBefore(newElement, nextSibling);
+      } else {
+        parent?.appendChild(newElement);
+      }
+      this.element = newElement;
     }
 
-    this.element = newElement;
+    // Store the new VNode for next update
+    this.previousVNode = newVNode;
   }
 
   // Lifecycle hooks (optional, can be overridden)
@@ -56,10 +61,12 @@ export class Component<P = {}, S = {}> {
   }
 
   // Internal method to mark component as mounted
-  _markMounted(element: HTMLElement) {
+  _markMounted(element: HTMLElement, initialVNode?: VNode) {
     this.element = element;
     if (!this.mounted) {
       this.mounted = true;
+      // Store initial VNode for future diffing
+      this.previousVNode = initialVNode || this.render();
       this.onMount();
     }
   }

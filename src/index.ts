@@ -18,6 +18,6 @@ export function render(component: Component, container: HTMLElement) {
 
   // Mark the root element as the component's element
   if (container.firstChild instanceof HTMLElement) {
-    component._markMounted(container.firstChild);
+    component._markMounted(container.firstChild, vnode);
   }
 }
