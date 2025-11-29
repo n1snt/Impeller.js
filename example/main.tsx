@@ -23,12 +23,14 @@ class App extends Component<{}, AppState> {
     };
 
     render() {
-        return createElement("div", null,
-            createElement("h1", null, "Small Framework!"),
-            createElement("h2", null, this.state.count),
-            createElement("button", { onclick: this.increment }, "Increment"),
-            createElement("button", { onclick: this.decrement }, "Decrement"),
-            createElement("button", { onclick: this.reset }, "Reset")
+        return (
+            <div>
+                <h1>Small Framework!</h1>
+                <h2>{this.state.count}</h2>
+                <button onclick={this.increment}>Increment</button>
+                <button onclick={this.decrement}>Decrement</button>
+                <button onclick={this.reset}>Reset</button>
+            </div>
         );
     }
 }

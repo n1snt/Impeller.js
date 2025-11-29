@@ -4,5 +4,10 @@ export default defineConfig({
   server: {
     port: 3000,
     open: true
+  },
+  esbuild: {
+    jsx: 'transform',
+    jsxFactory: 'createElement',
+    jsxFragment: 'Fragment'
   }
 });

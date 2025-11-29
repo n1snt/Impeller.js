@@ -9,10 +9,13 @@
         "moduleResolution": "bundler",
         "esModuleInterop": true,
         "skipLibCheck": true,
-        "isolatedModules": true
+        "isolatedModules": true,
+        "jsx": "react",
+        "jsxFactory": "createElement"
     },
     "include": [
-        "main.ts"
+        "main.tsx",
+        "jsx.d.ts"
     ],
     "exclude": []
 }
