@@ -1,30 +1,21 @@
 import { Component } from "impeller";
-
-interface CounterState {
-    count: number;
-}
+import { CounterState } from "../stores/counterStore";
 
 export class Counter extends Component<{}, CounterState> {
     constructor() {
-        super();
-        this.state = { count: 0 };
+        super({}, CounterState);
     }
 
-    increment = () => {
-        this.setState({ count: this.state.count + 1 });
-    };
-
-    decrement = () => {
-        this.setState({ count: this.state.count - 1 });
-    };
-
     render() {
+        const state = this.store.getState();
         return (
             <div style="border: 2px solid blue; padding: 10px; margin: 10px;">
                 <h3>Counter (Local State)</h3>
-                <p>Count: {this.state.count}</p>
-                <button onclick={this.increment}>Increment</button>
-                <button onclick={this.decrement}>Decrement</button>
+                <p>Count: {state.count}</p>
+                <button onclick={() => this.store.increment()}>Increment</button>
+                <button onclick={() => this.store.decrement()}>Decrement</button>
+                <button onclick={() => this.store.incrementBy(5)}>+5</button>
+                <button onclick={() => this.store.reset()}>Reset</button>
             </div>
         );
     }

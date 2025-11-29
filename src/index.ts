@@ -1,9 +1,10 @@
-import { BaseComponent, Component } from "./core/component/index.js";
+import { BaseComponent } from "./core/component/index.js";
 import { mount } from "./core/render.js";
 export { BaseComponent, Component, StatelessComponent } from "./core/component/index.js";
 export { createElement, VNode } from "./core/createElement.js";
 export { Link, LinkProps } from "./router/Link.jsx";
 export { QueryParams, RouteParams, Router, RouterConfig } from "./router/router.js";
+export { LocalState, StateSchema } from "./store/localState.js";
 export { State, Store } from "./store/store.js";
 
 /**
