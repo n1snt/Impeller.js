@@ -1,0 +1,140 @@
+# {{PROJECT_NAME}}
+
+This project was created with [create-impeller-app](https://github.com/your-org/impeller).
+
+## Project Structure
+
+```
+{{PROJECT_NAME}}/
+├── src/
+│   ├── components/          # React components
+│   │   ├── Counter.tsx      # Component with local state
+│   │   ├── GlobalCounter.tsx # Component using global store
+│   │   ├── StaticComponent.tsx # Static component (never updates)
+│   │   └── index.ts         # Component exports
+│   ├── pages/               # Page components for routing
+│   │   ├── Home.tsx
+│   │   ├── About.tsx
+│   │   ├── Counters.tsx
+│   │   ├── User.tsx
+│   │   ├── NotFound.tsx
+│   │   └── index.ts
+│   ├── stores/              # Global state stores
+│   │   ├── appStore.ts      # Application store (global state)
+│   │   └── counterStore.ts  # Counter store (local state example)
+│   ├── App.tsx              # Root App component
+│   └── main.tsx             # Application entry point
+├── index.html               # HTML entry point
+├── package.json             # Dependencies
+├── tsconfig.json            # TypeScript configuration
+└── vite.config.ts           # Vite configuration
+```
+
+## Features Demonstrated
+
+- **Router**: Client-side routing with route parameters and query strings
+- **Local State**: Components can manage their own state with `LocalState`
+- **Global State**: Components can subscribe to stores for shared state
+- **Component-Level Updates**: Only the component that changes re-renders
+- **Lifecycle Hooks**: `onMount()` and `onUnmount()`
+
+## Running the Project
+
+```bash
+# Install dependencies
+npm install
+
+# Start development server with hot reload
+npm run dev
+# or
+npm run start
+
+# Build for production
+npm run build
+
+# Preview production build
+npm run preview
+```
+
+## Examples
+
+### Local State (Counter Component)
+
+The `Counter` component demonstrates local state management using `LocalState`:
+
+```tsx
+import { Component } from "impeller";
+import { CounterState } from "../stores/counterStore";
+
+export class Counter extends Component<{}, CounterState> {
+    constructor() {
+        super({}, CounterState);
+    }
+
+    render() {
+        const state = this.store.getState();
+        return (
+            <div>
+                <p>Count: {state.count}</p>
+                <button onclick={() => this.store.increment()}>Increment</button>
+            </div>
+        );
+    }
+}
+```
+
+### Global State (GlobalCounter Component)
+
+The `GlobalCounter` component demonstrates global state management using `Store`:
+
+```tsx
+import { Component } from "impeller";
+import { appStore } from "../stores/appStore";
+
+export class GlobalCounter extends Component {
+    onMount() {
+        appStore.subscribe(this);
+    }
+
+    onUnmount() {
+        appStore.unsubscribe(this);
+    }
+
+    render() {
+        const state = appStore.getState();
+        return (
+            <div>
+                <p>Global Count: {state.globalCount}</p>
+                <button onclick={() => appStore.increment()}>Increment</button>
+            </div>
+        );
+    }
+}
+```
+
+### Router
+
+The router is set up in `main.tsx`:
+
+```tsx
+import { Router } from "impeller";
+import { Home, About, Counters, User, NotFound } from "./pages";
+
+const router = new Router({
+  routes: {
+    "/": Home,
+    "/about": About,
+    "/counters": Counters,
+    "/users/:id": User,
+  },
+  container: document.getElementById("app")!,
+  notFound: NotFound,
+});
+
+router.start();
+```
+
+## Learn More
+
+- [Impeller Framework Documentation](https://github.com/your-org/impeller)
+- [Vite Documentation](https://vitejs.dev/)
