@@ -79,25 +79,27 @@ export class Home extends Component<HomeProps> {
             <p className="text-gray-700 dark:text-gray-300 mb-4 leading-relaxed">
               Create components with local state management. Business logic is separated from components using the same pattern as global state.
             </p>
-            <CodeExample
-              title="stores/counterStore.ts"
-              code={"import { BaseComponent, StateSchema, LocalState } from \"impeller\";\n\n" +
-                "export class CounterSchema extends StateSchema {\n  count: number = 0;\n}\n\n" +
-                "export class CounterState extends LocalState<CounterSchema> {\n" +
-                "  constructor(component: BaseComponent) {\n    super(CounterSchema, component);\n  }\n\n" +
-                "  increment(): void {\n    this.state.setState({\n      count: this.state.count + 1\n    });\n  }\n\n" +
-                "  decrement(): void {\n    this.state.setState({\n      count: this.state.count - 1\n    });\n  }\n}"}
-            />
-            <CodeExample
-              title="Counter.tsx"
-              code={"import { Component } from \"impeller\";\nimport { CounterState } from \"./stores/counterStore\";\n\n" +
-                "export class Counter extends Component<{}, CounterState> {\n" +
-                "  constructor() {\n    super({}, CounterState);\n  }\n\n" +
-                "  render() {\n    const state = this.store.getState();\n    return (\n      <div>\n        <p>Count: {state.count}</p>\n" +
-                "        <button onclick={() => this.store.increment()}>Increment</button>\n" +
-                "        <button onclick={() => this.store.decrement()}>Decrement</button>\n" +
-                "      </div>\n    );\n  }\n}"}
-            />
+            <div className="space-y-4">
+              <CodeExample
+                title="stores/counterStore.ts"
+                code={"import { BaseComponent, StateSchema, LocalState } from \"impeller\";\n\n" +
+                  "export class CounterSchema extends StateSchema {\n  count: number = 0;\n}\n\n" +
+                  "export class CounterState extends LocalState<CounterSchema> {\n" +
+                  "  constructor(component: BaseComponent) {\n    super(CounterSchema, component);\n  }\n\n" +
+                  "  increment(): void {\n    this.state.setState({\n      count: this.state.count + 1\n    });\n  }\n\n" +
+                  "  decrement(): void {\n    this.state.setState({\n      count: this.state.count - 1\n    });\n  }\n}"}
+              />
+              <CodeExample
+                title="Counter.tsx"
+                code={"import { Component } from \"impeller\";\nimport { CounterState } from \"./stores/counterStore\";\n\n" +
+                  "export class Counter extends Component<{}, CounterState> {\n" +
+                  "  constructor() {\n    super({}, CounterState);\n  }\n\n" +
+                  "  render() {\n    const state = this.store.getState();\n    return (\n      <div>\n        <p>Count: {state.count}</p>\n" +
+                  "        <button onclick={() => this.store.increment()}>Increment</button>\n" +
+                  "        <button onclick={() => this.store.decrement()}>Decrement</button>\n" +
+                  "      </div>\n    );\n  }\n}"}
+              />
+            </div>
           </section>
 
           {/* Router - Advanced feature */}
