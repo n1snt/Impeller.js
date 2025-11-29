@@ -1,11 +1,11 @@
-# Impeller Framework Example
+# Impeller Framework Demo
 
-This example demonstrates the Impeller framework with component-level updates and global state management.
+This demo demonstrates the Impeller framework with component-level updates and global state management.
 
 ## Project Structure
 
 ```
-example/
+demo/
 ├── src/
 │   ├── components/          # React components
 │   │   ├── Counter.tsx      # Component with local state
@@ -28,7 +28,7 @@ example/
 - **Global State**: Components can subscribe to stores for shared state
 - **Lifecycle Hooks**: `onMount()` and `onUnmount()`
 
-## Running the Example
+## Running the Demo
 
 ```bash
 # Install dependencies
