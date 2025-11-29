@@ -1,4 +1,5 @@
 import { defineConfig } from 'vite';
+import { autoImportCreateElement } from './vite-plugin-auto-import';
 
 export default defineConfig({
   server: {
@@ -10,6 +11,9 @@ export default defineConfig({
     jsxFactory: 'createElement',
     jsxFragment: 'Fragment'
   },
+  plugins: [
+    autoImportCreateElement()
+  ],
   // Support History API routing - serve index.html for all routes
   appType: 'spa'
 });

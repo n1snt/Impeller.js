@@ -1,4 +1,4 @@
-import { Component, createElement, Link, Router } from "small";
+import { Component, Link, Router } from "small";
 
 interface HomeProps {
     router: Router;

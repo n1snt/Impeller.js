@@ -1,6 +1,4 @@
-import { Component, createElement } from "small";
-import { Link } from "small";
-import { Router } from "small";
+import { Component, Link, Router } from "small";
 import { Counter, GlobalCounter, StaticComponent } from "../components";
 
 interface CountersProps {

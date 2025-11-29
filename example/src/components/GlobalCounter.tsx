@@ -1,4 +1,4 @@
-import { Component, createElement } from "small";
+import { Component } from "small";
 import { appStore } from "../stores/appStore";
 
 export class GlobalCounter extends Component {

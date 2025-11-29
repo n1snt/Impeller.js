@@ -1,4 +1,4 @@
-import { Component, createElement } from "small";
+import { Component } from "small";
 
 export class StaticComponent extends Component {
     render() {

@@ -1,4 +1,4 @@
-import { Component, createElement } from "small";
+import { Component } from "small";
 import { Counter, GlobalCounter, StaticComponent } from "./components";
 
 export class App extends Component {

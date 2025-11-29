@@ -1,4 +1,4 @@
-import { Component, createElement } from "small";
+import { Component } from "small";
 
 interface CounterState {
     count: number;
