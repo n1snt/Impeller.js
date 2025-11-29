@@ -394,11 +394,11 @@ describe('SVG rendering', () => {
     mount(vnode, container);
     const div = container.firstChild as HTMLElement;
     expect(div.children.length).toBe(2);
-    
+
     const svg1 = div.children[0] as SVGElement;
     expect(svg1.getAttribute('class')).toBe('icon-1');
     expect(svg1.getAttribute('viewBox')).toBe('0 0 24 24');
-    
+
     const svg2 = div.children[1] as SVGElement;
     expect(svg2.getAttribute('class')).toBe('icon-2');
     expect(svg2.getAttribute('viewBox')).toBe('0 0 48 48');
