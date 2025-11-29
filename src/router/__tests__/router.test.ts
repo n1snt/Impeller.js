@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
-import { Router, Component, createElement } from '../src/index';
+import { Router, Component, createElement } from '../../index';
 
 // Mock window.history
 const mockHistory = {
