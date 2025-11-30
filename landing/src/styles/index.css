@@ -10,12 +10,12 @@
 
 /* Prism.js syntax highlighting overrides for dark mode */
 :root {
-  --prism-bg: #f5f5f5;
+  --prism-bg: #f9fafb; /* bg-gray-50 */
   --prism-text: #333;
 }
 
 .dark {
-  --prism-bg: #1e1e1e;
+  --prism-bg: #000000; /* bg-black */
   --prism-text: #d4d4d4;
 }
 
