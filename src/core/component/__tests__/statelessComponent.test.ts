@@ -177,3 +177,4 @@ describe('StatelessComponent', () => {
     expect(container.textContent).toContain('Value: 10');
   });
 });
+

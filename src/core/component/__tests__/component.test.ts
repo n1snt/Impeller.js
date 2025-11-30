@@ -184,3 +184,4 @@ describe('Component', () => {
     expect(container.textContent).toBe('Count: 1');
   });
 });
+

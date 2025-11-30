@@ -77,3 +77,4 @@ export abstract class BaseComponent<P = {}> {
     throw new Error("Component must implement render()");
   }
 }
+
